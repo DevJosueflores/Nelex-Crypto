@@ -1,0 +1,4 @@
+cryptography>=44,<52
+pqcrypto>=1.0
+PyNaCl>=1.5
+pytest>=8  # only for running the tests

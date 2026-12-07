@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1180" viewBox="0 0 1120 1180" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrowG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="1180" fill="#ffffff"/>
+  <rect x="8" y="8" width="1104" height="1164" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="560" y="52" text-anchor="middle" font-size="26" font-weight="700" fill="#0f172a">Nelex Hybrid — fluxo híbrido de ponta a ponta</text>
+  <text x="560" y="80" text-anchor="middle" font-size="14" fill="#475569">secp256k1 (Bitcoin) + ML-KEM-1024 (pós-quântico) + XChaCha20-Poly1305 — protótipo de estudo</text>
+
+  <!-- ============ PHASE 0: identities ============ -->
+  <text x="40" y="118" font-size="16" font-weight="700" fill="#1d4ed8">Fase 0 — Identidades (chaves de longo prazo, geradas uma vez)</text>
+
+  <rect x="40" y="130" width="500" height="150" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="290" y="158" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">Alice (iniciadora)</text>
+  <text x="60" y="188" font-size="13.5" fill="#1e293b">• Assinatura: ECDSA / secp256k1 — chave privada só para assinar</text>
+  <text x="60" y="212" font-size="13.5" fill="#1e293b">• ECDH: secp256k1 — chave privada SEPARADA, só para troca de chaves</text>
+  <text x="60" y="236" font-size="13.5" fill="#1e293b">• KEM: ML-KEM-1024 — pk 1568 B · sk 3168 B · segredo 32 B</text>
+  <text x="60" y="262" font-size="13.5" fill="#1e293b">• Fingerprint: BLAKE2b-256("NELEX-HYBRID-v1|identity|" + pk)</text>
+
+  <rect x="580" y="130" width="500" height="150" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="830" y="158" text-anchor="middle" font-size="16" font-weight="700" fill="#1e3a8a">Bob (respondedor)</text>
+  <text x="600" y="188" font-size="13.5" fill="#1e293b">• Assinatura: ECDSA / secp256k1 — chave privada só para assinar</text>
+  <text x="600" y="212" font-size="13.5" fill="#1e293b">• ECDH: secp256k1 — chave privada SEPARADA, só para troca de chaves</text>
+  <text x="600" y="236" font-size="13.5" fill="#1e293b">• KEM: ML-KEM-1024 — pk 1568 B · sk 3168 B · segredo 32 B</text>
+  <text x="600" y="262" font-size="13.5" fill="#1e293b">• Fingerprint: BLAKE2b-256("NELEX-HYBRID-v1|identity|" + pk)</text>
+
+  <!-- ============ PHASE 1: handshake ============ -->
+  <text x="40" y="318" font-size="16" font-weight="700" fill="#1d4ed8">Fase 1 — Handshake híbrido (Alice -&gt; Bob, 1 mensagem)</text>
+
+  <rect x="40" y="330" width="330" height="118" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="205" y="356" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">1a · ECDH efêmero (clássico)</text>
+  <text x="56" y="382" font-size="13" fill="#1e293b">Alice gera chave efêmera secp256k1</text>
+  <text x="56" y="404" font-size="13" fill="#1e293b">nova a cada sessão e faz ECDH</text>
+  <text x="56" y="426" font-size="13" fill="#1e293b">com a pk ECDH estática de Bob.</text>
+  <text x="56" y="444" font-size="12" fill="#64748b">pk efêmera: 33 B (comprimida)</text>
+
+  <rect x="395" y="330" width="330" height="118" rx="10" fill="#dcfce7" stroke="#059669" stroke-width="1.5"/>
+  <text x="560" y="356" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">1b · ML-KEM-1024 (pós-quântico)</text>
+  <text x="411" y="382" font-size="13" fill="#1e293b">Alice encapsula um segredo para</text>
+  <text x="411" y="404" font-size="13" fill="#1e293b">a pk ML-KEM-1024 de Bob.</text>
+  <text x="411" y="426" font-size="13" fill="#1e293b">Só Bob decapsula com a sk.</text>
+  <text x="411" y="444" font-size="12" fill="#64748b">ciphertext: 1568 B · segredo: 32 B</text>
+
+  <rect x="750" y="330" width="330" height="118" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="915" y="356" text-anchor="middle" font-size="14" font-weight="700" fill="#5b21b6">1c · Transcript + assinatura</text>
+  <text x="766" y="382" font-size="13" fill="#1e293b">transcript = "NELEX-HYBRID-v1"</text>
+  <text x="766" y="404" font-size="13" fill="#1e293b">+ "|transcript-v1|" + fp Alice</text>
+  <text x="766" y="426" font-size="13" fill="#1e293b">+ fp Bob + pk efêmera + ct KEM</text>
+  <text x="766" y="444" font-size="12" fill="#64748b">SHA3-512: hash de 64 B, assinado ECDSA</text>
+
+  <rect x="220" y="462" width="680" height="52" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="560" y="484" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">Handshake enviado: nome da iniciadora + pk efêmera (33 B) + ciphertext KEM (1568 B) + assinatura ECDSA (DER)</text>
+  <text x="560" y="504" text-anchor="middle" font-size="12.5" fill="#475569">session.py: initiate() — a assinatura é feita DEPOIS do transcript existir, sobre o hash do transcript</text>
+
+  <!-- ============ PHASE 2: accept + HKDF ============ -->
+  <text x="40" y="552" font-size="16" font-weight="700" fill="#1d4ed8">Fase 2 — Bob aceita e os dois derivam as MESMAS chaves de sessão</text>
+
+  <rect x="40" y="564" width="500" height="128" rx="10" fill="#dcfce7" stroke="#059669" stroke-width="1.5"/>
+  <text x="290" y="590" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">Bob: accept()</text>
+  <text x="56" y="616" font-size="13" fill="#1e293b">1. Confere o nome da iniciadora.</text>
+  <text x="56" y="638" font-size="13" fill="#1e293b">2. Verifica a assinatura ECDSA do transcript.</text>
+  <text x="56" y="660" font-size="13" fill="#1e293b">3. ECDH com a pk efêmera de Alice.</text>
+  <text x="56" y="682" font-size="13" fill="#1e293b">4. Decapsula o ML-KEM-1024 (sk de Bob).</text>
+
+  <rect x="580" y="564" width="500" height="128" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="830" y="590" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">HKDF-SHA256 (os dois lados)</text>
+  <text x="596" y="616" font-size="13" fill="#1e293b">salt = hash do transcript (SHA3-512, 64 B)</text>
+  <text x="596" y="638" font-size="13" fill="#1e293b">IKM = segredo ECDH + segredo KEM (32 B)</text>
+  <text x="596" y="660" font-size="13" fill="#1e293b">info = "NELEX-HYBRID-v1|session|alice-&gt;bob"</text>
+  <text x="596" y="682" font-size="13" fill="#1e293b">info = "NELEX-HYBRID-v1|session|bob-&gt;alice"</text>
+
+  <rect x="220" y="706" width="680" height="56" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="560" y="728" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">2 chaves de 32 B por direção — a chave de envio de Alice é a de recebimento de Bob (e vice-versa)</text>
+  <text x="560" y="750" text-anchor="middle" font-size="12.5" fill="#475569">Quebrar UMA camada não basta: o IKM concatena os dois segredos — é preciso quebrar a curva E o reticulado</text>
+
+  <!-- ============ PHASE 3: message channel ============ -->
+  <text x="40" y="800" font-size="16" font-weight="700" fill="#1d4ed8">Fase 3 — Canal de mensagens (XChaCha20-Poly1305 + assinatura + anti-replay)</text>
+
+  <rect x="40" y="812" width="330" height="128" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="205" y="838" text-anchor="middle" font-size="14" font-weight="700" fill="#5b21b6">3a · Assinar e depois cifrar</text>
+  <text x="56" y="864" font-size="13" fill="#1e293b">Na demo, Alice assina o texto</text>
+  <text x="56" y="886" font-size="13" fill="#1e293b">(ECDSA/secp256k1, SHA-256) e</text>
+  <text x="56" y="908" font-size="13" fill="#1e293b">cifra texto + assinatura juntos.</text>
+  <text x="56" y="930" font-size="12" fill="#64748b">Bob decifra e só então verifica.</text>
+
+  <rect x="395" y="812" width="330" height="128" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="560" y="838" text-anchor="middle" font-size="14" font-weight="700" fill="#1e3a8a">3b · AEAD XChaCha20-Poly1305</text>
+  <text x="411" y="864" font-size="13" fill="#1e293b">Nonce aleatório de 24 B por msg.</text>
+  <text x="411" y="886" font-size="13" fill="#1e293b">AAD = domínio + "|message-v1|"</text>
+  <text x="411" y="908" font-size="13" fill="#1e293b">+ fp remetente + fp destino</text>
+  <text x="411" y="930" font-size="12" fill="#64748b">+ hash do transcript + nº de sequência</text>
+
+  <rect x="750" y="812" width="330" height="128" rx="10" fill="#dcfce7" stroke="#059669" stroke-width="1.5"/>
+  <text x="915" y="838" text-anchor="middle" font-size="14" font-weight="700" fill="#065f46">3c · Anti-replay</text>
+  <text x="766" y="864" font-size="13" fill="#1e293b">Sequência estritamente crescente</text>
+  <text x="766" y="886" font-size="13" fill="#1e293b">(começa em 1) + registro de</text>
+  <text x="766" y="908" font-size="13" fill="#1e293b">nonces já vistos. Reenvio ou</text>
+  <text x="766" y="930" font-size="12" fill="#64748b">fora de ordem é rejeitado.</text>
+
+  <rect x="220" y="954" width="680" height="52" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="560" y="976" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e3a8a">Envelope: sequência (8 B) + nonce (24 B) + ciphertext + tag Poly1305 (16 B)</text>
+  <text x="560" y="996" text-anchor="middle" font-size="12.5" fill="#475569">O AAD impede transplantar o ciphertext para outra sessão, outro par de identidades ou outra posição</text>
+
+  <!-- Footer -->
+  <rect x="40" y="1030" width="1040" height="118" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="560" y="1058" text-anchor="middle" font-size="14" font-weight="700" fill="#9a3412">ATENCAO — O que este diagrama NAO promete</text>
+  <text x="560" y="1084" text-anchor="middle" font-size="13" fill="#1e293b">Protótipo de estudo — não auditado, não revisado por pares, não é uma cifra nova.</text>
+  <text x="560" y="1106" text-anchor="middle" font-size="13" fill="#1e293b">Sem forward secrecy: as chaves do respondedor são estáticas. Produção exigiria chaves efêmeras dos dois lados e um ratchet.</text>
+  <text x="560" y="1128" text-anchor="middle" font-size="13" fill="#1e293b">Código: src/nelex_crypto/keys.py · session.py · message.py · signing.py · demo.py — ver docs/architecture.md</text>
+</svg>
